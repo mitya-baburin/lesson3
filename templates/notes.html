@@ -1,0 +1,35 @@
+{% extends "index.html" %}
+
+{% block content %}
+<h2>Дневник программиста</h2>
+
+<form method="POST" action="/diary">
+    <input type="text" name="title" placeholder="Заголовок" required>
+    <br><br>
+    <textarea name="content" placeholder="Текст записи" required></textarea>
+    <br><br>
+    <button type="submit">Добавить запись</button>
+</form>
+
+<h3>Ваши записи:</h3>
+{% if entries %}
+<table>
+    <thead>
+        <tr>
+            <th>Заголовок</th>
+            <th>Текст</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for title, text in entries.items() %}
+        <tr>
+            <td>{{ title }}</td>
+            <td>{{ text }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Записей нет.</p>
+{% endif %}
+{% endblock %}
